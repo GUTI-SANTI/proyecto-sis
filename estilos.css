@@ -2799,29 +2799,76 @@ li {
     transition: none;
   }
 }
-(function () {
-  const mapa = document.getElementById('mapa-caribes');
-  const botones = document.querySelectorAll('.mapa-tipo');
+/* =================================
+   MAPA Y VISTA 3D CARIBES
+================================= */
 
-  if (!mapa || !botones.length) return;
+.mapa-marco {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #003380;
+}
 
-  const coordenadas = '4.1469572,-73.634037';
+.mapa-controles {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
-  botones.forEach(function (boton) {
-    boton.addEventListener('click', function () {
-      const satelital = boton.dataset.tipoMapa === 'satellite';
+.mapa-tipo {
+  padding: 10px 16px;
+  border: 2px solid white;
+  border-radius: 25px;
+  background: white;
+  color: #003380;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
 
-      const tipo = satelital ? 'k' : 'm';
+.mapa-tipo:hover {
+  transform: translateY(-2px);
+}
 
-      mapa.src = `https://maps.google.com/maps?q=${coordenadas}&t=${tipo}&z=19&output=embed`;
+.mapa-tipo.activo {
+  background: #F15D13;
+  border-color: #F15D13;
+  color: white;
+}
 
-      botones.forEach(function (otro) {
-        otro.classList.toggle('activo', otro === boton);
-        otro.setAttribute(
-          'aria-pressed',
-          String(otro === boton)
-        );
-      });
-    });
-  });
-})();
+.mapa-iframe,
+.foto-caribes-3d {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: none;
+  object-fit: cover;
+}
+
+.mapa-iframe[hidden],
+.foto-caribes-3d[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mapa-marco {
+    min-height: 360px;
+  }
+
+  .mapa-iframe,
+  .foto-caribes-3d {
+    height: 360px;
+  }
+
+  .mapa-tipo {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
