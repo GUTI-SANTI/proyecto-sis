@@ -2799,91 +2799,29 @@ li {
     transition: none;
   }
 }
-/* =========================================
-   MAPA INTERACTIVO DE CARIBES
-========================================= */
+(function () {
+  const mapa = document.getElementById('mapa-caribes');
+  const botones = document.querySelectorAll('.mapa-tipo');
 
-.mapa-marco {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 420px;
-  overflow: hidden;
-  background: var(--azul-oscuro);
-}
+  if (!mapa || !botones.length) return;
 
-.mapa-controles {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
+  const coordenadas = '4.1469572,-73.634037';
 
-.mapa-tipo {
-  padding: 10px 15px;
-  border: 2px solid white;
-  border-radius: 25px;
-  background: white;
-  color: var(--azul-oscuro);
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
+  botones.forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      const satelital = boton.dataset.tipoMapa === 'satellite';
 
-.mapa-tipo:hover {
-  background: var(--azul-claro);
-}
+      const tipo = satelital ? 'k' : 'm';
 
-.mapa-tipo.activo {
-  background: var(--naranja);
-  border-color: var(--naranja);
-  color: white;
-}
+      mapa.src = `https://maps.google.com/maps?q=${coordenadas}&t=${tipo}&z=19&output=embed`;
 
-.mapa-iframe {
-  display: block;
-  width: 100%;
-  height: 420px;
-  min-height: 420px;
-  border: 0;
-  flex: 1;
-}
-
-@media (max-width: 768px) {
-  .mapa-marco {
-    min-height: 360px;
-  }
-
-  .mapa-iframe {
-    height: 360px;
-    min-height: 360px;
-  }
-
-  .mapa-controles {
-    top: 10px;
-    left: 10px;
-  }
-
-  .mapa-tipo {
-    padding: 8px 12px;
-    font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .mapa-marco {
-    min-height: 320px;
-  }
-
-  .mapa-iframe {
-    height: 320px;
-    min-height: 320px;
-  }
-}
-
-
-
-
+      botones.forEach(function (otro) {
+        otro.classList.toggle('activo', otro === boton);
+        otro.setAttribute(
+          'aria-pressed',
+          String(otro === boton)
+        );
+      });
+    });
+  });
+})();
