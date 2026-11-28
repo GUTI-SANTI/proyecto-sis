@@ -265,11 +265,29 @@
         Ven a conocer nuestras instalaciones y entrena en una piscina olímpica.
       </p>
 
-      <div class="porque invertido">
-        <div class="porque-imagen">
-          <img src="img/dondeestamos.jpg"
-            alt="Piscina olímpica del club Caribes Acuáticos" loading="lazy">
-        </div>
+      <div class="porque-imagen mapa-marco">
+  <div class="mapa-controles" aria-label="Tipo de mapa">
+    <button type="button" class="mapa-tipo activo"
+      data-tipo-mapa="satellite" aria-pressed="true">
+      🛰️ Satelital
+    </button>
+
+    <button type="button" class="mapa-tipo"
+      data-tipo-mapa="roadmap" aria-pressed="false">
+      🗺️ Mapa normal
+    </button>
+  </div>
+
+  <iframe
+    id="mapa-caribes"
+    class="mapa-iframe"
+    title="Mapa interactivo de Caribes Acuáticos"
+    src="https://maps.google.com/maps?q=4.1469572,-73.634037&t=k&z=19&output=embed"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen>
+  </iframe>
+</div>
 
         <div class="porque-info">
           <ul class="porque-lista">
@@ -980,6 +998,40 @@
         }
       });
     })();
+    <script>
+(function () {
+  const mapa = document.getElementById('mapa-caribes');
+  const botones = document.querySelectorAll('.mapa-tipo');
+
+  if (!mapa || !botones.length) return;
+
+  const coordenadas = '4.1469572,-73.634037';
+  const zoom = '19';
+
+  botones.forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      const satelital = boton.dataset.tipoMapa === 'satellite';
+      const tipo = satelital ? 'k' : 'm';
+
+      mapa.src =
+        'https://maps.google.com/maps?q=' +
+        coordenadas +
+        '&t=' + tipo +
+        '&z=' + zoom +
+        '&output=embed';
+
+      botones.forEach(function (otro) {
+        const seleccionado = otro === boton;
+
+        otro.classList.toggle('activo', seleccionado);
+        otro.setAttribute(
+          'aria-pressed',
+          String(seleccionado)
+        );
+      });
+    });
+  });
+})();
 
   </script>
 </body>
