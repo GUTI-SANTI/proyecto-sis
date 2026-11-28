@@ -266,27 +266,37 @@
       </p>
 
       <div class="porque-imagen mapa-marco">
-  <div class="mapa-controles" aria-label="Tipo de mapa">
-    <button type="button" class="mapa-tipo activo"
-      data-tipo-mapa="satellite" aria-pressed="true">
-      🛰️ Mapa Satelital
+
+  <div class="mapa-controles">
+    <button type="button"
+      class="mapa-tipo activo"
+      data-vista="satelital">
+      🛰️ Satelital
     </button>
 
-    <button type="button" class="mapa-tipo"
-      data-tipo-mapa="roadmap" aria-pressed="false">
-      🗺️ Mapa normal
+    <button type="button"
+      class="mapa-tipo"
+      data-vista="3d">
+      🏊 Vista 3D
     </button>
   </div>
 
   <iframe
     id="mapa-caribes"
     class="mapa-iframe"
-    title="Mapa interactivo de Caribes Acuáticos"
+    title="Mapa de Caribes Acuáticos"
     src="https://maps.google.com/maps?q=4.1469572,-73.634037&t=k&z=19&output=embed"
     loading="lazy"
-    referrerpolicy="no-referrer-when-downgrade"
     allowfullscreen>
   </iframe>
+
+  <img
+    id="foto-caribes-3d"
+    class="foto-caribes-3d"
+    src="img/dondeestamos.jpg"
+    alt="Piscinas de Caribes Acuáticos"
+    hidden>
+
 </div>
 
         <div class="porque-info">
@@ -1000,41 +1010,49 @@
         }
       });
     })();
-    <script>
-(function () {
+    (function () {
+
   const mapa = document.getElementById('mapa-caribes');
+  const foto = document.getElementById('foto-caribes-3d');
   const botones = document.querySelectorAll('.mapa-tipo');
 
-  if (!mapa || !botones.length) return;
+  if (!mapa || !foto || !botones.length) return;
 
   const coordenadas = '4.1469572,-73.634037';
-  const zoom = '19';
 
-  botones.forEach(function (boton) {
-    boton.addEventListener('click', function () {
-      const satelital = boton.dataset.tipoMapa === 'satellite';
-      const tipo = satelital ? 'k' : 'm';
+  botones.forEach(boton => {
 
-      mapa.src =
-        'https://maps.google.com/maps?q=' +
-        coordenadas +
-        '&t=' + tipo +
-        '&z=' + zoom +
-        '&output=embed';
+    boton.addEventListener('click', () => {
 
-      botones.forEach(function (otro) {
-        const seleccionado = otro === boton;
+      const vista = boton.dataset.vista;
 
-        otro.classList.toggle('activo', seleccionado);
-        otro.setAttribute(
-          'aria-pressed',
-          String(seleccionado)
-        );
+      if (vista === 'satelital') {
+
+        mapa.hidden = false;
+        foto.hidden = true;
+
+        mapa.src =
+          `https://maps.google.com/maps?q=${coordenadas}&t=k&z=19&output=embed`;
+
+      } else {
+
+        mapa.hidden = true;
+        foto.hidden = false;
+
+      }
+
+      botones.forEach(otro => {
+        const activo = otro === boton;
+
+        otro.classList.toggle('activo', activo);
+        otro.setAttribute('aria-pressed', String(activo));
       });
-    });
-  });
-})();
 
+    });
+
+  });
+
+})();
   </script>
 </body>
 </html>
